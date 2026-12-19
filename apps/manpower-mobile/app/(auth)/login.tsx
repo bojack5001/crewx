@@ -6,9 +6,11 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { emailLoginSchema, phoneOtpRequestSchema, phoneOtpVerifySchema } from '@crewx/shared-validation';
 import { CREWX_COLORS } from '@crewx/shared-ui';
 import { supabase } from '@/lib/supabase';
+import { useManpowerAuth } from '@/providers/auth-provider';
 import { Card, CrewxHeader, FormField, PrimaryButton } from '@/components/crewx-ui';
 
 export default function ManpowerLoginScreen() {
+  const { enterDemoMode } = useManpowerAuth();
   const [mode, setMode] = useState<'email' | 'otp'>('email');
   const [isSignUp, setIsSignUp] = useState(false);
   const [otpSent, setOtpSent] = useState(false);
@@ -122,6 +124,16 @@ export default function ManpowerLoginScreen() {
               />
             </Card>
           )}
+
+          <Card style={{ backgroundColor: CREWX_COLORS.primary, borderColor: CREWX_COLORS.primary }}>
+            <Text style={{ color: CREWX_COLORS.secondary, fontSize: 11, fontWeight: '800', marginBottom: 4 }}>
+              DEMO MODE (INSTANT PREVIEW)
+            </Text>
+            <Text style={{ color: '#D1D5DB', fontSize: 12, marginBottom: 12 }}>
+              Explore jobs, bookings, OTP check-in & earnings with Chennai/Bengaluru sample gigs without logging in.
+            </Text>
+            <PrimaryButton label="Open CREWX Crew Demo" variant="orange" onPress={enterDemoMode} />
+          </Card>
         </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>

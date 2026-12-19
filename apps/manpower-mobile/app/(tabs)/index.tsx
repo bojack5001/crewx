@@ -5,16 +5,32 @@ import { useQuery } from '@tanstack/react-query';
 import { formatInr } from '@crewx/business-logic';
 import { CREWX_COLORS } from '@crewx/shared-ui';
 import { supabase } from '@/lib/supabase';
+import { DEMO_BOOKINGS, DEMO_JOBS, DEMO_PAYOUTS } from '@/lib/demo-data';
 import { useManpowerAuth } from '@/providers/auth-provider';
 import { Card, CrewxHeader, LoadingView, StatusPill } from '@/components/crewx-ui';
 
 export default function ManpowerDashboardScreen() {
-  const { user, profile, freelancerProfile } = useManpowerAuth();
+  const { user, profile, freelancerProfile, isDemoMode } = useManpowerAuth();
 
   const { data, isLoading, refetch, isRefetching } = useQuery({
-    queryKey: ['manpower-dashboard', freelancerProfile?.id],
-    enabled: Boolean(freelancerProfile?.id && user?.id),
+    queryKey: ['manpower-dashboard', freelancerProfile?.id, isDemoMode],
+    enabled: Boolean(isDemoMode || (freelancerProfile?.id && user?.id)),
     queryFn: async () => {
+      if (isDemoMode) {
+        return {
+          availableJobs: DEMO_JOBS.length,
+          appliedJobs: 2,
+          upcomingBookings: DEMO_BOOKINGS.filter((b) => b.status !== 'completed').length,
+          completedAssignments: DEMO_BOOKINGS.filter((b) => b.status === 'completed').length,
+          totalEarnings: DEMO_PAYOUTS.filter((p) => p.status === 'paid').reduce((s, p) => s + p.net_payout_amount, 0),
+          pendingPayments: DEMO_PAYOUTS.filter((p) => p.status !== 'paid').reduce((s, p) => s + p.net_payout_amount, 0),
+          notifications: [
+            { id: 'dn-1', title: 'Demo Mode Active', body: 'Browse 4 sample Chennai & Bengaluru event gigs (zero hidden deductions).' },
+            { id: 'dn-2', title: 'New Gig: T. Nagar Smartphone Launch', body: 'Brand Ambassadors · ₹1,800/shift + food & transport.' },
+          ],
+          ad: { title: 'Zero Subscription Fees for Verified Promoters & Hostesses' },
+        };
+      }
       const [jobsRes, appsRes, bwRes, payoutsRes, notifRes, adsRes] = await Promise.all([
         supabase.from('event_requirements').select('id', { count: 'exact', head: true }).eq('status', 'open'),
         supabase.from('job_applications').select('id', { count: 'exact', head: true }).eq('freelancer_id', freelancerProfile!.id),

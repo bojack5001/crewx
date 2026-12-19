@@ -5,18 +5,20 @@ import { useQuery } from '@tanstack/react-query';
 import { formatInr } from '@crewx/business-logic';
 import { CREWX_COLORS } from '@crewx/shared-ui';
 import { supabase } from '@/lib/supabase';
+import { DEMO_BOOKINGS } from '@/lib/demo-data';
 import { useManpowerAuth } from '@/providers/auth-provider';
 import { Card, EmptyView, FormField, LoadingView, PrimaryButton, StatusPill } from '@/components/crewx-ui';
 
 export default function ManpowerBookingsAttendanceScreen() {
-  const { freelancerProfile } = useManpowerAuth();
+  const { freelancerProfile, isDemoMode } = useManpowerAuth();
   const [otpInputs, setOtpInputs] = useState<Record<string, string>>({});
   const [msg, setMsg] = useState<string | null>(null);
 
   const { data: assignments, isLoading, refetch } = useQuery({
-    queryKey: ['manpower-assignments', freelancerProfile?.id],
-    enabled: Boolean(freelancerProfile?.id),
+    queryKey: ['manpower-assignments', freelancerProfile?.id, isDemoMode],
+    enabled: Boolean(isDemoMode || freelancerProfile?.id),
     queryFn: async () => {
+      if (isDemoMode) return DEMO_BOOKINGS;
       const { data } = await supabase
         .from('booking_workers')
         .select('*, bookings!inner(booking_code, events(title, event_date, venue_name)), event_requirements(job_role), attendance_records(status)')
@@ -41,6 +43,10 @@ export default function ManpowerBookingsAttendanceScreen() {
 
   const handleAttendance = async (bwId: string, action: 'check_in' | 'check_out') => {
     setMsg(null);
+    if (isDemoMode) {
+      setMsg(action === 'check_in' ? 'Demo Check-In verified!' : 'Demo Check-Out complete!');
+      return;
+    }
     const { data, error } = await supabase.functions.invoke('attendance-checkin', {
       body: {
         booking_worker_id: bwId,

@@ -10,7 +10,7 @@ SplashScreen.preventAutoHideAsync().catch(() => {});
 const queryClient = new QueryClient();
 
 function RootNavigator() {
-  const { user, freelancerProfile, loading } = useManpowerAuth();
+  const { user, freelancerProfile, isDemoMode, loading } = useManpowerAuth();
   const segments = useSegments();
   const router = useRouter();
 
@@ -28,6 +28,10 @@ function RootNavigator() {
     const inAuthGroup = segs[0] === '(auth)';
 
     try {
+      if (isDemoMode) {
+        if (inAuthGroup || segs.length === 0) router.replace('/(tabs)');
+        return;
+      }
       if (!user && !inAuthGroup) {
         router.replace('/(auth)/login');
       } else if (user && !freelancerProfile && segs[1] !== 'onboarding') {
@@ -38,7 +42,7 @@ function RootNavigator() {
     } catch {
       // Navigator may still be mounting on initial tick; index.tsx handles initial route.
     }
-  }, [user, freelancerProfile, loading, segments, router]);
+  }, [user, freelancerProfile, isDemoMode, loading, segments, router]);
 
   return (
     <Stack screenOptions={{ headerShown: false }}>

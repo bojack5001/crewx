@@ -5,20 +5,25 @@ import { useQuery } from '@tanstack/react-query';
 import { formatInr } from '@crewx/business-logic';
 import { CREWX_COLORS } from '@crewx/shared-ui';
 import { supabase } from '@/lib/supabase';
+import { DEMO_JOBS } from '@/lib/demo-data';
 import { useManpowerAuth } from '@/providers/auth-provider';
 import { Card, EmptyView, LoadingView, PrimaryButton, StatusPill } from '@/components/crewx-ui';
 
 export default function ManpowerJobsScreen() {
-  const { freelancerProfile } = useManpowerAuth();
+  const { freelancerProfile, isDemoMode } = useManpowerAuth();
   const [cityFilter, setCityFilter] = useState('');
   const [roleFilter, setRoleFilter] = useState('');
   const [minPay, setMinPay] = useState('');
+  const [demoApplied, setDemoApplied] = useState<string[]>([]);
   const [msg, setMsg] = useState<string | null>(null);
 
   const { data, isLoading, refetch } = useQuery({
-    queryKey: ['manpower-jobs', freelancerProfile?.id],
-    enabled: Boolean(freelancerProfile?.id),
+    queryKey: ['manpower-jobs', freelancerProfile?.id, isDemoMode],
+    enabled: Boolean(isDemoMode || freelancerProfile?.id),
     queryFn: async () => {
+      if (isDemoMode) {
+        return { jobs: DEMO_JOBS, applications: [] };
+      }
       const [reqsRes, appsRes] = await Promise.all([
         supabase
           .from('event_requirements')
@@ -35,6 +40,11 @@ export default function ManpowerJobsScreen() {
   });
 
   const applyForJob = async (requirementId: string, eventId: string) => {
+    if (isDemoMode) {
+      setDemoApplied((p) => (p.includes(requirementId) ? p : [...p, requirementId]));
+      setMsg('Demo application submitted!');
+      return;
+    }
     if (!freelancerProfile) return;
     setMsg(null);
     const { error } = await supabase.from('job_applications').insert({
@@ -84,7 +94,11 @@ export default function ManpowerJobsScreen() {
           <EmptyView title="No matching jobs right now" subtitle="Adjust filters or check back soon for new events." />
         ) : (
           filtered.map((job) => {
-            const myApp = data.applications.find((a) => a.requirement_id === job.id);
+            const myApp = isDemoMode
+              ? demoApplied.includes(job.id)
+                ? { id: `demo-${job.id}`, status: 'applied' }
+                : undefined
+              : data.applications.find((a) => a.requirement_id === job.id);
             const openSlots = Math.max(0, job.quantity_required - job.quantity_filled);
             return (
               <Card key={job.id}>
