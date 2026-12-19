@@ -9,7 +9,7 @@ export default function AdminPayoutsPage() {
   return (
     <div className="space-y-4">
       <h1 className="text-2xl font-black">Worker Payouts ({db.payouts.length})</h1>
-      <p className="text-xs text-gray-500">Demo Mode settlements are clearly labelled. Zero hidden commission deductions from workers.</p>
+      <p className="text-xs text-gray-500">Zero hidden commission deductions. Payouts require attendance verification and payment-provider confirmation before settlement.</p>
       <div className="bg-white rounded-2xl border border-gray-200 p-5 overflow-x-auto">
         <table className="w-full text-left text-sm">
           <thead><tr className="border-b text-xs uppercase text-gray-500"><th className="py-2">Crew</th><th className="py-2">Amount</th><th className="py-2">Ref</th><th className="py-2">Status</th><th className="py-2 text-right">Actions</th></tr></thead>

@@ -1,10 +1,7 @@
 'use client';
 
 import React from 'react';
-import Link from 'next/link';
-import { RotateCcw } from 'lucide-react';
 import { formatStatusLabel, getStatusBadgeTone, type BadgeTone } from '@crewx/shared-ui';
-import { useCrewx } from '@/lib/crewx-context';
 
 const TONE_MAP: Record<BadgeTone, string> = {
   neutral: 'bg-gray-100 text-gray-700 border-gray-200',
@@ -81,33 +78,7 @@ export function KpiCard({
 }
 
 export function DemoBanner() {
-  const { setActiveRole, resetDemoData } = useCrewx();
-  return (
-    <div className="bg-[#111111] text-white text-xs px-4 py-1.5 flex flex-wrap items-center justify-between gap-2 border-b border-white/10">
-      <div className="flex items-center gap-2">
-        <span className="px-2 py-0.5 rounded-full bg-[#FF6B2C] text-white font-bold text-[10px]">
-          DEMO MODE
-        </span>
-        <span className="text-gray-300">
-          Local interactive seed data active. No real payments, OTPs, or payouts are executed.
-        </span>
-      </div>
-      <div className="flex items-center gap-2">
-        <span className="text-gray-400 hidden sm:inline">Switch Role:</span>
-        <Link href="/client/dashboard" onClick={() => setActiveRole('client')} className="hover:text-[#FF6B2C] font-semibold">Client</Link>
-        <Link href="/manpower/dashboard" onClick={() => setActiveRole('freelancer')} className="hover:text-[#FF6B2C] font-semibold">Manpower</Link>
-        <Link href="/operations/dashboard" onClick={() => setActiveRole('operations_manager')} className="hover:text-[#FF6B2C] font-semibold">Operations</Link>
-        <Link href="/admin/dashboard" onClick={() => setActiveRole('super_admin')} className="hover:text-[#FF6B2C] font-semibold">Admin</Link>
-        <button
-          onClick={resetDemoData}
-          title="Reset Demo Data"
-          className="ml-2 inline-flex items-center gap-1 px-2 py-0.5 rounded bg-white/10 hover:bg-white/20 text-[10px] font-semibold"
-        >
-          <RotateCcw className="w-3 h-3" /> Reset
-        </button>
-      </div>
-    </div>
-  );
+  return null;
 }
 
 export function EmptyState({ title, description }: { title: string; description: string }) {

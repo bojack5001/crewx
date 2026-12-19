@@ -188,8 +188,8 @@ export default function CreateEventWizardPage() {
             <h2 className="font-bold text-lg">Step 5: Review & Submit</h2>
             <p className="text-sm text-gray-700"><strong>{title || 'New CREWX Event'}</strong> · {city} · {eventDate} ({startTime}–{endTime})</p>
             <p className="text-sm text-gray-600">{totalWorkers} workers across {reqs.length} roles · Total Quotation: <strong>{formatInr(quote.clientGrandTotal)}</strong></p>
-            <p className="text-xs text-amber-700 bg-amber-50 p-3 rounded-xl border border-amber-200">
-              Demo Mode: Submitting creates a real interactive record in your local workspace store.
+            <p className="text-xs text-green-700 bg-green-50 p-3 rounded-xl border border-green-200">
+              Submitting registers this event and generates an itemized quotation using active platform commission rules (10%–40%).
             </p>
           </>
         )}

@@ -5,18 +5,16 @@ import { useQuery } from '@tanstack/react-query';
 import { formatInr } from '@crewx/business-logic';
 import { CREWX_COLORS } from '@crewx/shared-ui';
 import { supabase } from '@/lib/supabase';
-import { DEMO_PAYOUTS } from '@/lib/demo-data';
 import { useManpowerAuth } from '@/providers/auth-provider';
 import { Card, EmptyView, LoadingView, StatusPill } from '@/components/crewx-ui';
 
 export default function ManpowerEarningsScreen() {
-  const { freelancerProfile, isDemoMode } = useManpowerAuth();
+  const { freelancerProfile } = useManpowerAuth();
 
   const { data: payouts, isLoading } = useQuery({
-    queryKey: ['manpower-payouts', freelancerProfile?.id, isDemoMode],
-    enabled: Boolean(isDemoMode || freelancerProfile?.id),
+    queryKey: ['manpower-payouts', freelancerProfile?.id],
+    enabled: Boolean(freelancerProfile?.id),
     queryFn: async () => {
-      if (isDemoMode) return DEMO_PAYOUTS;
       const { data } = await supabase
         .from('worker_payouts')
         .select('*, events(title, event_date)')

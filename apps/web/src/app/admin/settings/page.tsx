@@ -12,7 +12,6 @@ export default function AdminSettingsPage() {
       <p><strong>Tax Rate (GST on Fee):</strong> {db.settings.taxPercent}%</p>
       <p><strong>Payment Provider Mode:</strong> <span className="font-mono">{db.settings.paymentProviderMode}</span></p>
       <p><strong>Free Cancellation Window:</strong> {db.settings.cancellationFreeHours} hours</p>
-      <button onClick={resetDemoData} className="mt-2 px-4 py-2.5 rounded-xl bg-[#111111] text-white text-xs font-bold">Reset Demo Data to Initial Seed</button>
     </div>
   );
 }
