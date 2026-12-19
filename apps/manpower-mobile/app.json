@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "CREWX",
+    "slug": "crewx-manpower",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "crewxmanpower",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#111111"
+    },
+    "android": {
+      "package": "in.crewx.manpower",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#111111"
+      }
+    },
+    "ios": {
+      "bundleIdentifier": "in.crewx.manpower",
+      "supportsTablet": true
+    },
+    "plugins": ["expo-router", "expo-secure-store"],
+    "extra": {
+      "eas": {
+        "projectId": "crewx-manpower-pilot"
+      }
+    }
+  }
+}

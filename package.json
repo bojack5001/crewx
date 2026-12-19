@@ -1,0 +1,27 @@
+{
+  "name": "crewx-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CREWX — EVERY EVENT. EVERY CREW. Complete Event Workforce Marketplace Platform",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:ops": "npm run dev --workspace=@crewx/operations-web",
+    "dev:admin": "npm run dev --workspace=@crewx/admin-web",
+    "dev:client": "npm run start --workspace=@crewx/client-mobile",
+    "dev:manpower": "npm run start --workspace=@crewx/manpower-mobile",
+    "build:packages": "npm run build --workspace=@crewx/shared-types && npm run build --workspace=@crewx/shared-validation && npm run build --workspace=@crewx/business-logic && npm run build --workspace=@crewx/shared-ui",
+    "build:web": "npm run build --workspace=@crewx/operations-web && npm run build --workspace=@crewx/admin-web",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspace=@crewx/business-logic && npm run test --workspace=@crewx/shared-validation",
+    "lint": "npm run lint --workspaces --if-present"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
