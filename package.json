@@ -1,24 +1,37 @@
 {
-  "name": "crewx-monorepo",
+  "name": "crewx",
   "version": "1.0.0",
   "private": true,
-  "description": "CREWX — EVERY EVENT. EVERY CREW. Complete Event Workforce Marketplace Platform",
-  "workspaces": [
-    "apps/*",
-    "packages/*"
-  ],
+  "description": "CREWX — EVERY EVENT. EVERY CREW. Single Next.js project serving Public Website, Client, Manpower, Operations, and Admin portals.",
   "scripts": {
-    "dev:ops": "npm run dev --workspace=@crewx/operations-web",
-    "dev:admin": "npm run dev --workspace=@crewx/admin-web",
-    "dev:client": "npm run start --workspace=@crewx/client-mobile",
-    "dev:manpower": "npm run start --workspace=@crewx/manpower-mobile",
-    "build:packages": "npm run build --workspace=@crewx/shared-types && npm run build --workspace=@crewx/shared-validation && npm run build --workspace=@crewx/business-logic && npm run build --workspace=@crewx/shared-ui",
-    "build:web": "npm run build --workspace=@crewx/operations-web && npm run build --workspace=@crewx/admin-web",
-    "typecheck": "npm run typecheck --workspaces --if-present",
-    "test": "npm run test --workspace=@crewx/business-logic && npm run test --workspace=@crewx/shared-validation",
-    "lint": "npm run lint --workspaces --if-present"
+    "dev": "node scripts/dev.mjs",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^3.9.1",
+    "@supabase/ssr": "^0.5.2",
+    "@supabase/supabase-js": "^2.49.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.469.0",
+    "next": "^15.1.6",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-hook-form": "^7.54.2",
+    "recharts": "^2.15.0",
+    "tailwind-merge": "^2.6.0",
+    "xlsx": "^0.18.5",
+    "zod": "^3.24.1"
   },
   "devDependencies": {
+    "@types/node": "^22.10.5",
+    "@types/react": "^19.0.7",
+    "@types/react-dom": "^19.0.3",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
     "typescript": "^5.7.3"
   },
   "engines": {

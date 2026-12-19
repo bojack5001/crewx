@@ -1,60 +1,47 @@
-# CREWX — Complete Event Workforce Marketplace Platform
+# CREWX — EVERY EVENT. EVERY CREW.
 
-**Tagline:** EVERY EVENT. EVERY CREW.
+**One single Next.js project · Four complete portals · One Supabase database · One GitHub repository · One Vercel deployment.**
 
-CREWX directly connects event organisers and clients with verified freelance event professionals across India (ready for Chennai pilot and Bengaluru expansion), eliminating unnecessary recruitment broker chains with transparent pricing and protected worker payouts.
+## Portal Routes (Single Domain)
 
-## Applications & Packages
+| Portal | Route | Purpose |
+|---|---|---|
+| **Main Website** | `/` | Public marketing site, discovery search, categories & role entry points |
+| **Client Portal** | `/client` | Post events, multi-role manpower requests, direct/assisted hiring, quotes & invoices |
+| **Manpower Portal** | `/manpower` | Free job discovery, applications, availability calendar, OTP check-in & transparent earnings |
+| **Operations Portal** | `/operations` | Recruitment control centre, verification queue, deployment, attendance & replacements |
+| **Admin Portal** | `/admin` | Executive analytics, 10%–40% commission engine, finance ledger, payouts, RBAC & audit logs |
 
-- `apps/client-mobile` — Expo React Native app for event organisers & brands
-- `apps/manpower-mobile` — Expo React Native app for freelance event crew (zero subscription fees)
-- `apps/operations-web` — Next.js Operations Dashboard (`operations.crewx.in`)
-- `apps/admin-web` — Next.js Admin & Finance Dashboard (`admin.crewx.in`)
-- `packages/shared-types` — Canonical domain types & enums
-- `packages/shared-validation` — Zod schemas for all forms & Edge Functions
-- `packages/business-logic` — 10%–40% commission engine, double-entry ledger, RBAC, payment adapter
-- `packages/shared-ui` — CREWX design tokens & status helpers
-- `supabase/` — 5 normalized SQL migrations (38 tables + RLS + Storage + Realtime), 7 Edge Functions, and `seed.sql`
+## Quick Start (One Command)
 
-## Quick Start
+```bash
+npm install
+npm run dev
+```
 
-1. Copy `.env.example` to `.env` and populate your Supabase URL & anon key.
-2. Install dependencies:
-   ```bash
-   npm install --workspaces --include-workspace-root
-   ```
-3. Build shared packages and run unit tests:
-   ```bash
-   npm run build:packages
-   npm test
-   ```
-4. Run Web Portals locally:
-   ```bash
-   npm run dev:ops     # http://localhost:3001
-   npm run dev:admin   # http://localhost:3002
-   ```
-5. Run Mobile Apps locally:
-   ```bash
-   npm run dev:client
-   npm run dev:manpower
-   ```
+Terminal output prints all portal URLs:
+- Main Website: `http://localhost:3000`
+- Client Portal: `http://localhost:3000/client`
+- Manpower Portal: `http://localhost:3000/manpower`
+- Operations Portal: `http://localhost:3000/operations`
+- Admin Portal: `http://localhost:3000/admin`
 
-## Seeded Pilot Test Accounts (`supabase/seed.sql`)
+## Scripts
 
-Password for `jagan.admin@crewx.in` and `jagan@crewx.in`: `jagan@5001`  
-Password for remaining seeded accounts: `CrewX@Pilot2026!`
+- `npm run dev` — Start the unified development server
+- `npm run build` — Production build (Vercel default)
+- `npm run start` — Start production server
+- `npm run typecheck` — Run TypeScript validation
+- `npm run lint` — Run ESLint
 
-- **Super Admin:** `jagan.admin@crewx.in`
-- **Finance Admin:** `finance@crewx.in`
-- **Operations Manager:** `jagan@crewx.in`
-- **Operations Executive:** `ops.exec@crewx.in`
-- **Clients:** `events@coromandeltech.in`, `brand@madraslive.in`, `ops@bengaluruexpo.in`
-- **Freelancers:** `crew1@crewx.in` through `crew20@crewx.in`
+## Supabase Setup
 
-## Documentation
+1. Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
+2. Run `supabase/setup_all.sql` in your Supabase SQL Editor (creates all 38 tables, RLS policies, storage buckets, and pilot seed accounts).
 
-- [Architecture](docs/architecture.md)
-- [Database Schema](docs/database-schema.md)
-- [API Documentation](docs/api-documentation.md)
-- [Security](docs/security.md)
-- [Deployment](docs/deployment.md)
+## Vercel Deployment (Single Project)
+
+1. Import `https://github.com/bojack5001/crewx` in Vercel.
+2. Keep **Root Directory** as `./` (project root — Next.js preset).
+3. Add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` in Environment Variables.
+4. Click **Deploy**. All four portals deploy together on one domain.
