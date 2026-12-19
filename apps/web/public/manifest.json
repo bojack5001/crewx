@@ -1,0 +1,16 @@
+{
+  "name": "CREWX — EVERY EVENT. EVERY CREW.",
+  "short_name": "CREWX",
+  "description": "Independent event workforce marketplace connecting event organisers with verified freelance event professionals.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#111111",
+  "theme_color": "#FF6B2C",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
