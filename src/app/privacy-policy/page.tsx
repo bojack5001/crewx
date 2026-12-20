@@ -1,14 +1,12 @@
-import { PublicShell } from '@/components/shells';
+import type { Metadata } from 'next';
+import { PrivacyPolicyContent } from '@/components/LegalPages';
+
+export const metadata: Metadata = {
+  title: 'Privacy Policy | CREWX',
+  description:
+    'CREWX Privacy Policy covering account information, Google Sign-In, personal data collection, Supabase storage, retention, deletion, and sharing.',
+};
 
 export default function PrivacyPolicyPage() {
-  return (
-    <PublicShell>
-      <div className="max-w-3xl mx-auto px-4 py-14 space-y-4">
-        <h1 className="text-3xl font-black text-[#111111]">Privacy Policy</h1>
-        <p className="text-sm text-gray-600 leading-relaxed">
-          CREWX stores identity verification documents and payout details securely inside private encrypted storage buckets accessible only via short-lived signed URLs by authorised personnel. Client accounts never receive workers&apos; private banking, DOB, or emergency contact information.
-        </p>
-      </div>
-    </PublicShell>
-  );
+  return <PrivacyPolicyContent />;
 }

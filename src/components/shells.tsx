@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import {
   Home,
   CalendarDays,
@@ -32,9 +32,11 @@ import {
   FileSpreadsheet,
   Menu,
   X,
+  LogOut,
 } from 'lucide-react';
 import { CrewxLogo, DemoBanner } from './ui';
 import { useCrewx } from '@/lib/crewx-context';
+import { getSupabaseClient, isSupabaseConfigured } from '@/lib/supabase';
 
 export function PublicShell({ children }: { children: React.ReactNode }) {
   return (
@@ -55,13 +57,13 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
           </nav>
           <div className="flex items-center gap-2">
             <Link
-              href="/login?role=freelancer"
+              href="/manpower/auth"
               className="px-3.5 py-2 rounded-xl border border-gray-300 text-xs font-bold text-[#111111] hover:bg-gray-50"
             >
               Manpower Login
             </Link>
             <Link
-              href="/login?role=client"
+              href="/client/auth"
               className="px-3.5 py-2 rounded-xl bg-[#FF6B2C] hover:bg-[#E85A1E] text-white text-xs font-bold"
             >
               Client Login
@@ -99,8 +101,8 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
           <div>
             <h4 className="font-bold text-white mb-3">Legal</h4>
             <ul className="space-y-2 text-xs">
-              <li><Link href="/privacy-policy" className="hover:text-[#FF6B2C]">Privacy Policy</Link></li>
-              <li><Link href="/terms-and-conditions" className="hover:text-[#FF6B2C]">Terms & Conditions</Link></li>
+              <li><Link href="/privacy" className="hover:text-[#FF6B2C]">Privacy Policy</Link></li>
+              <li><Link href="/terms" className="hover:text-[#FF6B2C]">Terms of Service</Link></li>
             </ul>
           </div>
         </div>
@@ -115,8 +117,23 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
 
 export function ClientShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const router = useRouter();
   const { db } = useCrewx();
   const unread = db.notifications.filter((n) => (n.role === 'client' || n.role === 'all') && !n.isRead).length;
+
+  if (pathname === '/client/auth') {
+    return <>{children}</>;
+  }
+
+  const handleSignOut = async () => {
+    try {
+      if (isSupabaseConfigured()) {
+        await getSupabaseClient().auth.signOut();
+      }
+    } finally {
+      router.replace('/client/auth');
+    }
+  };
 
   const bottomNav = [
     { href: '/client/dashboard', label: 'Home', icon: Home },
@@ -144,9 +161,17 @@ export function ClientShell({ children }: { children: React.ReactNode }) {
               <Bell className="w-4 h-4 text-[#111111]" />
               {unread > 0 && <span className="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-[#FF6B2C] text-white text-[10px] font-bold flex items-center justify-center">{unread}</span>}
             </Link>
-            <Link href="/client/support" className="p-2 rounded-xl bg-gray-100 hover:bg-gray-200">
+            <Link href="/client/support" className="p-2 rounded-xl bg-gray-100 hover:bg-gray-200" title="Support">
               <LifeBuoy className="w-4 h-4 text-[#111111]" />
             </Link>
+            <button
+              type="button"
+              onClick={handleSignOut}
+              title="Sign Out"
+              className="p-2 rounded-xl bg-gray-100 hover:bg-red-50 hover:text-red-600 text-[#111111] transition-colors"
+            >
+              <LogOut className="w-4 h-4" />
+            </button>
           </div>
         </div>
       </header>
@@ -175,8 +200,23 @@ export function ClientShell({ children }: { children: React.ReactNode }) {
 
 export function ManpowerShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const router = useRouter();
   const { db } = useCrewx();
   const unread = db.notifications.filter((n) => (n.role === 'freelancer' || n.role === 'all') && !n.isRead).length;
+
+  if (pathname === '/manpower/auth') {
+    return <>{children}</>;
+  }
+
+  const handleSignOut = async () => {
+    try {
+      if (isSupabaseConfigured()) {
+        await getSupabaseClient().auth.signOut();
+      }
+    } finally {
+      router.replace('/manpower/auth');
+    }
+  };
 
   const bottomNav = [
     { href: '/manpower/dashboard', label: 'Home', icon: Home },
@@ -205,9 +245,17 @@ export function ManpowerShell({ children }: { children: React.ReactNode }) {
               <Bell className="w-4 h-4 text-[#111111]" />
               {unread > 0 && <span className="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-[#FF6B2C] text-white text-[10px] font-bold flex items-center justify-center">{unread}</span>}
             </Link>
-            <Link href="/manpower/support" className="p-2 rounded-xl bg-gray-100 hover:bg-gray-200">
+            <Link href="/manpower/support" className="p-2 rounded-xl bg-gray-100 hover:bg-gray-200" title="Support">
               <LifeBuoy className="w-4 h-4 text-[#111111]" />
             </Link>
+            <button
+              type="button"
+              onClick={handleSignOut}
+              title="Sign Out"
+              className="p-2 rounded-xl bg-gray-100 hover:bg-red-50 hover:text-red-600 text-[#111111] transition-colors"
+            >
+              <LogOut className="w-4 h-4" />
+            </button>
           </div>
         </div>
       </header>
